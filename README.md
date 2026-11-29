@@ -60,7 +60,8 @@ The non-significant comparisons do not establish equivalent performance. A PLR-v
 - PLR: Spearman r = 0.508, p < 0.001.
 - NMR: Spearman r = 0.341, p < 0.001.
 
-  All three ratios demonstrated positive associations with SYNTAX scores, with NLR showing the strongest correlation.
+**Key finding:**
+All three ratios demonstrated positive associations with SYNTAX scores, with NLR showing the strongest correlation.
 
  ## Interpretation
 The findings illustrate why biomarker performance should be considered in relation to the specific clinical outcome being investigated.
