@@ -1,15 +1,29 @@
 # CAD Biomarker Analysis
-R-based analysis of NLR, PLR, and NMR as predictors of CAD diagnosis and severity using ROC curves.
+This repository documents a secondary R-based analysis of an existing 100-patient coronary angiography cohort. The project evaluates the discrimination and association of three peripheral blood-cell ratios; neutrophil-to-lymphocyte ratio (NLR), platelet-to-lymphocyte ratio (PLR), and neutrophil-to-monocyte ratio (NMR), across two outcomes: CAD presence and angiographic severity.
 * Reanalysis of published clinical data in R 
 * original analysis conducted in SPSS
   
 **[Relationship between the Extent of Coronary Artery Disease and Neutrophil-to-Lymphocyte, Neutrophil-to-Monocyte, and Platelet-to-Lymphocyte Ratios in Coronary Angiography Patients ]**
 Published in *[African Journal of Biological Sciences]* — [2024]
 doi: 10.48047/AFJBS.6.14.2024.12646-12670
+# Research questions
+1. How well do NLR, PLR, and NMR discriminate CAD from no CAD?
+2. Among participants with CAD, how well do the ratios distinguish high SYNTAX category from low/intermediate categories?
+3. How are the ratios associated with the SYNTAX score?
 
+# Dataset and cohort
+- Total cohort: 100 patients undergoing coronary angiography.
+- Source dataset: primary clinical data collected prospectively by the original research team and initially entered/screened in SPSS.
+- Reanalysis: dataset imported into R for secondary analysis.
+- CAD presence analysis: 79 CAD and 21 no-CAD participants.
+- Severity analysis among CAD cases: 67 low/intermediate and 12 high-severity participants.
+- Patient-level data are not included in this public repository.
+
+# Methods
+The R workflow uses haven, tidyverse, pROC, and ggplot2. It includes data preparation, ROC analysis, AUC estimation with 99.5% confidence intervals, selected pairwise DeLong tests, descriptive summaries, boxplots, scatterplots, and Spearman correlations.
 ## Results
 
-### ROC 1 — CAD Presence vs Absence
+### ROC 1 — CAD Presence vs Absence (79 vs 21)
 | Marker | AUC   | 99.5% CI      |
 |--------|-------|---------------|
 | NLR    | 0.797 | 0.692 – 0.901 |
@@ -17,6 +31,7 @@ doi: 10.48047/AFJBS.6.14.2024.12646-12670
 | NMR    | 0.656 | 0.528 – 0.784 |
 
 ### ROC 2 — CAD Severity (CAD patients only)
+High vs low/intermediate CAD (12 vs 67)
 | Marker | AUC   | 99.5% CI      |
 |--------|-------|---------------|
 | NLR    | 0.820 | 0.683 – 0.958 |
@@ -38,7 +53,12 @@ doi: 10.48047/AFJBS.6.14.2024.12646-12670
 | NLR vs NMR | 0.361   | No significant difference|
 
 **Key finding:**
-NMR underperforms for detecting CAD presence but performs comparably to NLR for predicting severity. This supports NMR as a novel severity stratification marker in confirmed CAD patients.
+The non-significant comparisons do not establish equivalent performance. A PLR-versus-NMR DeLong comparison is not reported in the notebook.
+
+# Correlation with SYNTAX score
+- NLR: Spearman r = 0.586, p < 0.001.
+- PLR: Spearman r = 0.508, p < 0.001.
+- NMR: Spearman r = 0.341, p < 0.001.
 
 ## Methodology Note
 Severity analysis excludes No CAD patients - testing whether markers distinguish mild from severe CAD within confirmed cases only. Minor AUC difference from published paper (NLR 0.850 vs 0.820) reflects this stricter comparison.
