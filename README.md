@@ -20,7 +20,7 @@ doi: 10.48047/AFJBS.6.14.2024.12646-12670
 - Patient-level data are not included in this public repository.
 
 # Methods
-The R workflow uses haven, tidyverse, pROC, and ggplot2. It includes data preparation, ROC analysis, AUC estimation with 99.5% confidence intervals, selected pairwise DeLong tests, descriptive summaries, boxplots, scatterplots, and Spearman correlations.
+The R workflow uses haven, tidyverse, pROC, and patchwork. It includes data preparation, ROC analysis, AUC estimation with 99.5% confidence intervals, selected pairwise DeLong tests, descriptive summaries, boxplots, scatterplots, and Spearman correlations.
 ## Results
 
 ### ROC 1 — CAD Presence vs Absence (79 vs 21)
@@ -59,6 +59,26 @@ The non-significant comparisons do not establish equivalent performance. A PLR-v
 - NLR: Spearman r = 0.586, p < 0.001.
 - PLR: Spearman r = 0.508, p < 0.001.
 - NMR: Spearman r = 0.341, p < 0.001.
+
+  All three ratios demonstrated positive associations with SYNTAX scores, with NLR showing the strongest correlation.
+
+ ## Interpretation
+The findings illustrate why biomarker performance should be considered in relation to the specific clinical outcome being investigated.
+NLR demonstrated the highest observed AUC for both CAD detection and severity classification. However, NMR showed different discriminatory performance across the two outcomes, with a higher observed AUC for severity classification than for CAD detection.
+Although NMR did not demonstrate a statistically significant difference from NLR in the severity comparison, this finding should not be interpreted as evidence of equivalent performance. The small number of patients with high SYNTAX scores limits the strength of this comparison.
+These results support further investigation of routine inflammatory blood-cell ratios as accessible markers of CAD presence and angiographic disease burden.
+
+## Limitations
+- The analysis used an existing cohort of 100 patients, limiting the statistical power of some comparisons.
+- The high-severity subgroup included only 12 patients, resulting in considerable uncertainty around severity-related estimates.
+- The analysis was conducted using the original clinical dataset and does not constitute external validation.
+- Peripheral blood-cell ratios provide indirect measures of systemic inflammation and cannot independently establish the underlying cellular or molecular mechanisms of coronary atherosclerosis.
+- The findings require evaluation in larger, independent cohorts before clinical application can be considered.
+
+## Conclusion
+This independent R-based reanalysis provided an opportunity to revisit previously published clinical data and examine biomarker performance across two distinct CAD outcomes.
+NLR demonstrated the highest observed discriminatory performance in both analyses, while NMR showed outcome-dependent performance that warrants further investigation. The project also reinforced the importance of distinguishing between statistical association, discriminatory performance, and evidence of clinical utility.
+Beyond revisiting the original findings, this project provided practical experience in data preparation, statistical analysis, ROC methodology, biomarker evaluation, and reproducible research using R.
 
 ## Methodology Note
 Severity analysis excludes No CAD patients - testing whether markers distinguish mild from severe CAD within confirmed cases only. Minor AUC difference from published paper (NLR 0.850 vs 0.820) reflects this stricter comparison.
