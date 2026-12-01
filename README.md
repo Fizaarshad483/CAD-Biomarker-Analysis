@@ -40,7 +40,7 @@ The analytical workflow included:
 ## Results
 
 ### ROC 1 — CAD Presence vs Absence (79 vs 21)
-| Marker | AUC   | 99.5% CI      |
+| Marker | AUC   |       CI      |
 |--------|-------|---------------|
 | NLR    | 0.797 | 0.692 – 0.901 |
 | PLR    | 0.772 | 0.666 – 0.877 |
@@ -50,7 +50,7 @@ NLR demonstrated the highest observed discriminatory performance, followed by PL
 
 ### ROC 2 — CAD Severity (CAD patients only)
 High vs low/intermediate CAD (12 vs 67)
-| Marker | AUC   | 99.5% CI      |
+| Marker | AUC   |       CI      |
 |--------|-------|---------------|
 | NLR    | 0.820 | 0.683 – 0.958 |
 | PLR    | 0.783 | 0.643 – 0.923 |
